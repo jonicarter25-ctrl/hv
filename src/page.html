@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HomeView Lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1016">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HV Lab">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+/*{{STYLE}}*/
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <span><b>HomeView Lab</b></span>
+    <span id="hd-step"></span>
+    <span><span id="hd-err"></span> <span id="hd-build"></span></span>
+  </header>
+  <main>
+    <section id="s-boot">
+      <div class="spin"></div>
+      <h1>Poking at Safari</h1>
+      <p>About five seconds. The page blinks once. That's on purpose.</p>
+    </section>
+
+    <section id="s-phone" hidden>
+      <h1>This isn't the HomeView</h1>
+      <p>Be in Safari itself, not a browser window inside another app. Then unlock the iPhone and hold it near the HomeView. This page should hop over. No luck? Open Safari on the HomeView and type:</p>
+      <p class="mono" id="addr"></p>
+      <button class="ghost" id="phone-go">Test this device instead</button>
+    </section>
+
+    <section id="s-fs" hidden>
+      <h1 id="fs-h">Tap the button. I'll try to take the whole screen.</h1>
+      <p id="fs-p" hidden></p>
+      <div class="row" id="fs-a"><button class="big" id="fs-go">Go full screen</button></div>
+      <div class="row" id="fs-b" hidden>
+        <button class="big" data-fs="y">Yes, bars are gone</button>
+        <button class="big ghost" data-fs="n">No, still there</button>
+      </div>
+      <div class="row" id="fs-c" hidden><button class="big" id="fs-next">Next</button></div>
+    </section>
+
+    <section id="s-taps" hidden>
+      <div class="hint">Tap all five dots</div>
+      <div class="count" id="taps-count">0 of 5</div>
+      <button class="dot" data-i="0" aria-label="top left dot"></button>
+      <button class="dot" data-i="1" aria-label="top right dot"></button>
+      <button class="dot" data-i="2" aria-label="center dot"></button>
+      <button class="dot" data-i="3" aria-label="bottom left dot"></button>
+      <button class="dot" data-i="4" aria-label="bottom right dot"></button>
+      <button class="skip" id="taps-skip" hidden>Can't hit one? Skip</button>
+    </section>
+
+    <section id="s-slide" hidden>
+      <h1>Drag the knob all the way right</h1>
+      <div id="track"><div id="fill"></div><div id="knob"></div></div>
+      <button class="skip" id="slide-skip" hidden>It won't budge. Skip</button>
+    </section>
+
+    <section id="s-scroll" class="top" hidden>
+      <h1>Scroll down. Tap the button at the bottom.</h1>
+      <div id="scroller"></div>
+      <button class="skip" id="scroll-skip" hidden>It won't scroll. Skip</button>
+    </section>
+
+    <section id="s-type" class="top" hidden>
+      <h1>Tap the box. Type or say anything.</h1>
+      <input id="inp" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="anything at all" aria-label="test box">
+      <div class="row">
+        <button class="big" id="type-next" disabled>Next</button>
+        <button class="ghost" id="type-skip">Nothing happens. Skip</button>
+      </div>
+    </section>
+
+    <section id="s-sound" hidden>
+      <h1 id="sound-h">One beep, coming up</h1>
+      <div class="row" id="sound-a"><button class="big" id="beep">Play the beep</button></div>
+      <div class="row" id="sound-b" hidden>
+        <button class="big" data-heard="y">Heard it</button>
+        <button class="big ghost" data-heard="n">Silence</button>
+        <button class="ghost" id="beep2">Again</button>
+      </div>
+    </section>
+
+    <section id="s-idle" hidden>
+      <h1 id="idle-h">Last one: leave me alone</h1>
+      <p id="idle-p">Tap Start, then hands off for 30 minutes or more. Don't close Safari. I'm checking whether the HomeView keeps this page on screen.</p>
+      <div class="row">
+        <button class="big" id="idle-start">Start, then walk away</button>
+        <button class="ghost" id="idle-skip">Results so far</button>
+      </div>
+    </section>
+
+    <section id="s-watch" hidden>
+      <div id="clock">0:00<span>:00</span></div>
+      <div id="date"></div>
+      <div id="wstat"></div>
+      <button class="ghost" id="btn-back">I'm back</button>
+    </section>
+
+    <section id="s-back" hidden>
+      <h1>Before you touched it, what was on the screen?</h1>
+      <div class="grid2">
+        <button class="big" data-saw="page">This page</button>
+        <button class="big" data-saw="face">The clock face</button>
+        <button class="big" data-saw="dark">Nothing, dark</button>
+        <button class="big ghost" data-saw="unk">Didn't notice</button>
+      </div>
+    </section>
+
+    <section id="s-results" class="top" hidden>
+      <h1>Results</h1>
+      <div class="row">
+        <button class="big" id="show-qr">Show QR for your iPhone</button>
+      </div>
+      <div id="rows"></div>
+      <div class="row">
+        <button class="ghost" id="again">Run the hands-off test</button>
+        <button class="ghost" id="reset">Start over</button>
+      </div>
+    </section>
+
+    <section id="s-report" class="top" hidden>
+      <h1>HomeView Lab report</h1>
+      <p id="rep-p">Tap Copy, then paste it to Claude.</p>
+      <button class="big" id="copy">Copy report</button>
+      <div id="rep-rows"></div>
+      <textarea id="rep-text" readonly aria-label="report text"></textarea>
+    </section>
+  </main>
+</div>
+
+<div id="qr" hidden>
+  <div id="qr-box"><canvas id="qr-canvas" width="10" height="10"></canvas></div>
+  <div id="qr-side">
+    <p>Scan with your iPhone camera. Open the link, tap Copy, paste it to Claude.</p>
+    <button id="qr-close">Done</button>
+  </div>
+</div>
+
+<script>
+/*{{QR}}*/
+</script>
+<script>
+/*{{APP}}*/
+</script>
+</body>
+</html>
